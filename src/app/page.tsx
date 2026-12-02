@@ -2,7 +2,9 @@ import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
-import { BadgeCheck, Building2, MapPin, Briefcase, Sparkles } from "lucide-react";
+import { PostComposer } from "@/components/feed/post-composer";
+import { PostCard } from "@/components/feed/post-card";
+import { BadgeCheck, MapPin, Briefcase, Sparkles } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -63,63 +65,28 @@ export default async function HomePage() {
 
         {/* Center Column: Feed */}
         <section className="lg:col-span-6 space-y-4">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 pixel-border">
-            <div className="flex items-center justify-between">
+          {session?.user ? (
+            <PostComposer />
+          ) : (
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 pixel-border flex items-center justify-between">
               <p className="text-sm font-medium text-[var(--muted-foreground)]">
-                Share an update from Redmont, Oakridge, or your business...
+                Sign in with Discord to post updates, react, and comment.
               </p>
               <Link
-                href={session?.user ? "/?compose=1" : "/login"}
+                href="/login"
                 className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
               >
-                New Post
+                Sign In
               </Link>
             </div>
-          </div>
+          )}
 
           {posts.map((post) => (
-            <article
+            <PostCard
               key={post.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 pixel-border space-y-3"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center font-bold">
-                    {post.author.profile?.displayName?.[0] ?? post.author.username[0]}
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <Link
-                        href={`/in/${post.author.profile?.slug ?? post.author.id}`}
-                        className="font-semibold text-sm hover:underline"
-                      >
-                        {post.author.profile?.displayName ?? post.author.username}
-                      </Link>
-                      {post.author.profile?.minecraftVerified && (
-                        <BadgeCheck className="h-4 w-4 text-emerald-500" />
-                      )}
-                    </div>
-                    <p className="text-xs text-[var(--muted-foreground)]">
-                      {post.author.profile?.headline ?? "DemocracyCraft Citizen"}
-                    </p>
-                    {post.company && (
-                      <p className="text-[11px] text-emerald-500 flex items-center gap-1 mt-0.5">
-                        <Building2 className="h-3 w-3" />
-                        {post.company.name}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-sm leading-relaxed whitespace-pre-line">{post.content}</p>
-
-              <div className="pt-2 border-t border-[var(--border)] flex items-center gap-4 text-xs text-[var(--muted-foreground)]">
-                <span>{post._count.reactions} Reactions</span>
-                <span>{post._count.comments} Comments</span>
-                <span>{post._count.reposts} Reposts</span>
-              </div>
-            </article>
+              post={post}
+              canInteract={Boolean(session?.user)}
+            />
           ))}
         </section>
 
