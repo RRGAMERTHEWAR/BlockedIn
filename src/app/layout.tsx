@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
@@ -25,7 +26,9 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen bg-[var(--background)] text-[var(--foreground)]`}
       >
-        <Providers>{children}</Providers>
+        <Suspense fallback={<div className="min-h-screen bg-[var(--background)]" />}>
+          <Providers>{children}</Providers>
+        </Suspense>
       </body>
     </html>
   );

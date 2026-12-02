@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { ShieldAlert, Users, Building2, Flag } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const session = await auth();

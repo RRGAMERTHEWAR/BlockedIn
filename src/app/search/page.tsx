@@ -3,7 +3,6 @@ import { AppShell } from "@/components/layout/app-shell";
 import { prisma } from "@/lib/prisma";
 import { Search, Users, Building2, Briefcase, FileText } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function SearchPage({
   searchParams,

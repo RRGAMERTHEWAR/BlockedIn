@@ -1,0 +1,16 @@
+{
+  "name": "CraftedIn — DemocracyCraft Professional Network",
+  "short_name": "CraftedIn",
+  "description": "Showcase your DemocracyCraft career, businesses, government roles, and skills.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

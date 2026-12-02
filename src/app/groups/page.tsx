@@ -3,7 +3,6 @@ import { AppShell } from "@/components/layout/app-shell";
 import { prisma } from "@/lib/prisma";
 import { Users, Lock, Globe } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function GroupsPage() {
   const groups = await prisma.group.findMany({

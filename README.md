@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CraftedIn
 
-## Getting Started
+**CraftedIn** is a production-grade professional networking platform built for the **DemocracyCraft** Minecraft server. Players can showcase their in-game careers, businesses, government roles, and skills, find jobs, hire staff, and network across Redmont.
 
-First, run the development server:
+## Tech Stack
+- **Framework**: Next.js (App Router) + TypeScript (strict) + Tailwind CSS
+- **Database**: PostgreSQL + Prisma ORM
+- **Auth**: Auth.js (NextAuth v5) with **Discord OAuth2 only** + optional Guild Gate & Role Sync
+- **Validation & State**: Zod, React Hook Form, TanStack Query
+- **Testing**: Vitest
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local Development
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Start PostgreSQL**:
+   ```bash
+   docker compose up -d postgres
+   ```
+2. **Configure environment**:
+   ```bash
+   cp .env.example .env
+   ```
+   Fill in `AUTH_SECRET`, `AUTH_DISCORD_ID`, and `AUTH_DISCORD_SECRET` (and optionally `DISCORD_GUILD_ID` to restrict login to DemocracyCraft Discord members).
+3. **Install & push schema**:
+   ```bash
+   pnpm install
+   pnpm exec prisma generate
+   pnpm exec prisma db push
+   pnpm exec tsx prisma/seed.ts
+   ```
+4. **Run dev server**:
+   ```bash
+   pnpm dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
+- `pnpm dev` — Start development server
+- `pnpm build` — Production build
+- `pnpm lint` — ESLint
+- `pnpm exec tsc --noEmit` — TypeScript check
+- `pnpm exec vitest run` — Unit tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+Deploy to **Vercel** (Next.js) with **Neon / Supabase / RDS** (PostgreSQL) and **Cloudflare R2** (S3-compatible media). Set all variables from `.env.example` in your hosting provider's environment settings and configure your Discord OAuth2 redirect URI to `https://<your-domain>/api/auth/callback/discord`.

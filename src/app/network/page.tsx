@@ -4,7 +4,6 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { Users, UserPlus, BadgeCheck } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function NetworkPage() {
   const session = await auth();

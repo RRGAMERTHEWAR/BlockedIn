@@ -6,7 +6,6 @@ import { auth } from "@/lib/auth";
 import { formatCurrency } from "@/lib/utils";
 import { Building2, MapPin, BadgeCheck } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function JobDetailPage({
   params,

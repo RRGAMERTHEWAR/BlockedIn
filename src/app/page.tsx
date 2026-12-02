@@ -6,7 +6,6 @@ import { PostComposer } from "@/components/feed/post-composer";
 import { PostCard } from "@/components/feed/post-card";
 import { BadgeCheck, MapPin, Briefcase, Sparkles } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const session = await auth();

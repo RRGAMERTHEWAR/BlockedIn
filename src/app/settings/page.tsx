@@ -3,7 +3,6 @@ import { AppShell } from "@/components/layout/app-shell";
 import { auth } from "@/lib/auth";
 import { Settings, Download, Shield } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
   const session = await auth();

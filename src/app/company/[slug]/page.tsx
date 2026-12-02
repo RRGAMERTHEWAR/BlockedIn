@@ -5,7 +5,6 @@ import { prisma } from "@/lib/prisma";
 import { formatCurrency } from "@/lib/utils";
 import { BadgeCheck, Building2, Briefcase, Users } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function CompanyPage({
   params,

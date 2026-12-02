@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { BarChart3, Eye, Users, FileText } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function AnalyticsPage() {
   const session = await auth();
