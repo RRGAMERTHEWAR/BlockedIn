@@ -2,6 +2,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { BarChart3, Eye, Users, FileText } from "lucide-react";
+import { AnalyticsChart } from "@/components/analytics/analytics-chart";
 
 
 export default async function AnalyticsPage() {
@@ -56,6 +57,14 @@ export default async function AnalyticsPage() {
             <p className="mt-2 text-2xl font-bold">{followers}</p>
           </div>
         </div>
+
+        <AnalyticsChart
+          data={[
+            { name: "Impressions", value: postStats._sum.impressions ?? 0 },
+            { name: "Profile Views", value: profileViews },
+            { name: "Followers", value: followers },
+          ]}
+        />
       </div>
     </AppShell>
   );
