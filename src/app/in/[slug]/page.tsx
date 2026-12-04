@@ -8,6 +8,7 @@ import {
   ConnectFollowButtons,
   EndorseSkillButton,
 } from "@/components/profile/profile-actions";
+import { EditProfileModal } from "@/components/profile/edit-profile-modal";
 import {
   BadgeCheck,
   MapPin,
@@ -118,13 +119,17 @@ export default async function ProfilePage({
               <div className="h-24 w-24 rounded-2xl border-4 border-[var(--card)] bg-[var(--muted)] flex items-center justify-center text-3xl font-bold text-emerald-500 shadow-md">
                 {profile.displayName[0]}
               </div>
-              {!isOwner && session?.user && (
-                <ConnectFollowButtons
-                  targetUserId={profile.userId}
-                  initialConnected={isConnected}
-                  initialPending={isPending}
-                  initialFollowing={isFollowing}
-                />
+              {isOwner ? (
+                <EditProfileModal initial={profile} />
+              ) : (
+                session?.user && (
+                  <ConnectFollowButtons
+                    targetUserId={profile.userId}
+                    initialConnected={isConnected}
+                    initialPending={isPending}
+                    initialFollowing={isFollowing}
+                  />
+                )
               )}
             </div>
 
