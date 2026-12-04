@@ -20,6 +20,7 @@ import {
   PlusSquare,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLiveCounts } from "@/components/layout/live-badges";
 
 const NAV_ITEMS = [
   { href: "/", label: "Feed", icon: Home },
@@ -58,6 +59,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const { data: session } = useSession();
+  const { unreadNotifications, unreadMessages } = useLiveCounts();
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -100,7 +102,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   )}
                 >
                   <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
+                  <span className="flex items-center gap-1">
+                    {item.label}
+                    {item.href === "/notifications" && unreadNotifications > 0 && (
+                      <span className="rounded-full bg-emerald-500 px-1.5 text-[10px] font-bold text-white">
+                        {unreadNotifications}
+                      </span>
+                    )}
+                    {item.href === "/messaging" && unreadMessages > 0 && (
+                      <span className="rounded-full bg-emerald-500 px-1.5 text-[10px] font-bold text-white">
+                        {unreadMessages}
+                      </span>
+                    )}
+                  </span>
                 </Link>
               );
             })}
