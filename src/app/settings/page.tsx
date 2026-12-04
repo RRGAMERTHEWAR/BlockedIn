@@ -3,6 +3,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { PrivacyControls } from "@/components/settings/privacy-controls";
+import { DeleteAccountButton } from "@/components/settings/delete-account-button";
 import { Settings, Download, Shield } from "lucide-react";
 
 
@@ -52,13 +53,16 @@ export default async function SettingsPage() {
               <p className="text-xs text-[var(--muted-foreground)]">
                 Download a full JSON copy of your BlockedIn profile, experiences, and posts.
               </p>
-              <Link
-                href="/api/settings/export"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] px-3.5 py-2 text-xs font-semibold hover:bg-[var(--muted)]"
-              >
-                <Download className="h-3.5 w-3.5 text-emerald-500" />
-                Export My Data (JSON)
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/api/settings/export"
+                  className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] px-3.5 py-2 text-xs font-semibold hover:bg-[var(--muted)]"
+                >
+                  <Download className="h-3.5 w-3.5 text-emerald-500" />
+                  Export My Data (JSON)
+                </Link>
+                <DeleteAccountButton />
+              </div>
             </section>
           </div>
         )}
