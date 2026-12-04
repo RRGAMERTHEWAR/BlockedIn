@@ -11,9 +11,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BlockedIn — DemocracyCraft Professional Network",
+  title: "BlockedIn — A De Ruyter Product",
   description:
-    "Showcase your DemocracyCraft career, businesses, government roles, and skills. Find jobs, hire staff, and network across Redmont.",
+    "A De Ruyter Product. Showcase your DemocracyCraft career, businesses, government roles, and skills across Redmont.",
 };
 
 export default function RootLayout({

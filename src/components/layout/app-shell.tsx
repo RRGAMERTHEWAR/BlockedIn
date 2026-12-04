@@ -181,6 +181,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
+      {/* Footer */}
+      <footer className="hidden md:block border-t border-[var(--border)] py-4 text-center text-xs text-[var(--muted-foreground)]">
+        BlockedIn — A <span className="font-semibold text-emerald-500">De Ruyter</span> Product
+      </footer>
+
       {/* Mobile Bottom Nav */}
       <nav className="fixed bottom-0 inset-x-0 z-40 flex md:hidden items-center justify-around border-t border-[var(--border)] bg-[var(--card)] py-2">
         {NAV_ITEMS.slice(0, 2).map((item) => {

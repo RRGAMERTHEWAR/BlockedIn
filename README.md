@@ -1,6 +1,6 @@
 # BlockedIn
 
-**BlockedIn** is a production-grade professional networking platform built for the **DemocracyCraft** Minecraft server. Players can showcase their in-game careers, businesses, government roles, and skills, find jobs, hire staff, and network across Redmont.
+**BlockedIn** is a **De Ruyter** product — a production-grade professional networking platform built for the **DemocracyCraft** Minecraft server. Players can showcase their in-game careers, businesses, government roles, and skills, find jobs, hire staff, and network across Redmont.
 
 ## Tech Stack
 - **Framework**: Next.js (App Router) + TypeScript (strict) + Tailwind CSS
