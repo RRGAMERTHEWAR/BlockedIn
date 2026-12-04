@@ -11,7 +11,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CraftedIn — DemocracyCraft Professional Network",
+  title: "BlockedIn — DemocracyCraft Professional Network",
   description:
     "Showcase your DemocracyCraft career, businesses, government roles, and skills. Find jobs, hire staff, and network across Redmont.",
 };

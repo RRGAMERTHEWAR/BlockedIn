@@ -30,7 +30,7 @@ const NAV_ITEMS = [
   { href: "/notifications", label: "Notifications", icon: Bell },
 ];
 
-export function CraftedInLogo() {
+export function BlockedInLogo() {
   return (
     <div className="flex items-center gap-2 font-bold tracking-tight">
       <div className="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-600 text-white shadow-sm ring-1 ring-emerald-400/30">
@@ -49,7 +49,7 @@ export function CraftedInLogo() {
         </svg>
       </div>
       <span className="text-lg text-[var(--foreground)]">
-        Crafted<span className="text-emerald-500">In</span>
+        Blocked<span className="text-emerald-500">In</span>
       </span>
     </div>
   );
@@ -68,7 +68,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
           <div className="flex items-center gap-4">
             <Link href="/" className="shrink-0">
-              <CraftedInLogo />
+              <BlockedInLogo />
             </Link>
             <form
               action="/search"

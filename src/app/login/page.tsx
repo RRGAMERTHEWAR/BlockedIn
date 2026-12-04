@@ -1,5 +1,5 @@
 import { signIn } from "@/lib/auth";
-import { CraftedInLogo } from "@/components/layout/app-shell";
+import { BlockedInLogo } from "@/components/layout/app-shell";
 import { ShieldAlert, MessageCircle } from "lucide-react";
 
 export default async function LoginPage({
@@ -14,13 +14,13 @@ export default async function LoginPage({
     <div className="min-h-screen flex items-center justify-center px-4 bg-[var(--background)]">
       <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-xl pixel-border">
         <div className="flex flex-col items-center text-center">
-          <CraftedInLogo />
+          <BlockedInLogo />
           <h1 className="mt-6 text-2xl font-bold tracking-tight">
-            {isNotInGuild ? "Join our Discord first" : "Sign in to CraftedIn"}
+            {isNotInGuild ? "Join our Discord first" : "Sign in to BlockedIn"}
           </h1>
           <p className="mt-2 text-sm text-[var(--muted-foreground)]">
             {isNotInGuild
-              ? "CraftedIn is exclusive to members of the DemocracyCraft Discord server. Join the server and try again!"
+              ? "BlockedIn is exclusive to members of the DemocracyCraft Discord server. Join the server and try again!"
               : "The professional network for DemocracyCraft citizens, business owners, and public servants."}
           </p>
         </div>

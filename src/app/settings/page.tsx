@@ -35,7 +35,7 @@ export default async function SettingsPage() {
             <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 pixel-border space-y-3">
               <h2 className="font-bold text-sm">Data &amp; Privacy (GDPR)</h2>
               <p className="text-xs text-[var(--muted-foreground)]">
-                Download a full JSON copy of your CraftedIn profile, experiences, and posts.
+                Download a full JSON copy of your BlockedIn profile, experiences, and posts.
               </p>
               <Link
                 href="/api/settings/export"

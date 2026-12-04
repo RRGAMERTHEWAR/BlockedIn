@@ -83,7 +83,7 @@ export default async function JobDetailPage({
                 type="submit"
                 className="rounded-md bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
               >
-                Easy Apply with CraftedIn Profile
+                Easy Apply with BlockedIn Profile
               </button>
             </form>
           ) : (

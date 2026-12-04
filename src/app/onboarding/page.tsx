@@ -73,7 +73,7 @@ export default function OnboardingPage() {
       <div className="mx-auto max-w-xl rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 pixel-border">
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold">Welcome to CraftedIn</h1>
+            <h1 className="text-xl font-bold">Welcome to BlockedIn</h1>
             <p className="text-xs text-[var(--muted-foreground)]">
               Step {step} of 4 — Set up your DemocracyCraft profile
             </p>
@@ -249,7 +249,7 @@ export default function OnboardingPage() {
               <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />
               <h2 className="text-lg font-bold">Profile Ready!</h2>
               <p className="text-xs text-[var(--muted-foreground)]">
-                To verify your Minecraft IGN (<strong>{minecraftIgn}</strong>), type this code in-game or send it to a CraftedIn moderator on Discord:
+                To verify your Minecraft IGN (<strong>{minecraftIgn}</strong>), type this code in-game or send it to a BlockedIn moderator on Discord:
               </p>
               <div className="mx-auto inline-block rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-sm font-bold text-emerald-400">
                 {verificationCode}
