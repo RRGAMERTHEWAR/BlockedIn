@@ -60,6 +60,19 @@ export default async function ProfilePage({
 
   const isOwner = session?.user?.id === profile.userId;
 
+  if (!profile.isPublic && !isOwner) {
+    return (
+      <AppShell>
+        <div className="mx-auto max-w-xl rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center pixel-border">
+          <h1 className="text-lg font-bold">Private Profile</h1>
+          <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+            This citizen has set their BlockedIn profile to private.
+          </p>
+        </div>
+      </AppShell>
+    );
+  }
+
   // Record profile view if viewer is different
   if (session?.user?.id && !isOwner) {
     await prisma.profileView.create({
