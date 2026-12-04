@@ -2,6 +2,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { ShieldAlert, Users, Building2, Flag } from "lucide-react";
+import { ReportActions } from "@/components/admin/report-actions";
 
 
 export default async function AdminPage() {
@@ -66,6 +67,27 @@ export default async function AdminPage() {
             <p className="mt-1 text-2xl font-bold">{openReports.length}</p>
           </div>
         </div>
+
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 pixel-border space-y-3">
+          <h2 className="font-bold text-sm">Open Reports Queue</h2>
+          {openReports.length === 0 ? (
+            <p className="text-xs text-[var(--muted-foreground)]">No open reports.</p>
+          ) : (
+            <div className="space-y-2 text-xs">
+              {openReports.map((r) => (
+                <div
+                  key={r.id}
+                  className="flex items-center justify-between rounded border border-[var(--border)] p-3"
+                >
+                  <div>
+                    <span className="font-semibold">{r.targetType}</span> — {r.reason}
+                  </div>
+                  <ReportActions reportId={r.id} />
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
 
         <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 pixel-border space-y-3">
           <h2 className="font-bold text-sm">Recent Audit Log</h2>
